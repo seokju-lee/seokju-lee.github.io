@@ -6,7 +6,7 @@ date: 2026-12-02
 img: /assets/img/projects/humanoid/pbf_publication_card.png
 duration: "2025.06 - 2026.12"
 featured: true
-tags: [Isaac Gym, Humanoid, Reinforcement Learning, Sim-to-Real]
+tags: [Isaac Gym, Isaac Lab, Humanoid, Reinforcement Learning, Sim-to-Real]
 category: Legged robotics
 summary: "From disentangled world model learning to Persistent Belief Filtering for blind humanoid locomotion."
 ---
