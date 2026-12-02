@@ -3,7 +3,7 @@ layout: page
 title: Learning Blind Humanoid Locomotion
 description: Proprioceptive humanoid locomotion with persistent terrain belief, validated on real-world stairs and slopes.
 date: 2026-12-02
-img: /assets/img/projects/humanoid/pbf_real_stairs_card.jpg
+img: /assets/img/projects/humanoid/pbf_publication_card.png
 duration: "2025.06 - 2026.12"
 featured: true
 tags: [Isaac Gym, Humanoid, Reinforcement Learning, Sim-to-Real]
