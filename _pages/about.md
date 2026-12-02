@@ -64,16 +64,23 @@ If you have any questions or would like to discuss ideas, feel free to reach out
     <div class="project-slider" data-tag="{{ category }}">
       {% assign sorted_projects = site.projects | sort: 'duration' | reverse %}
       
-      <!-- First render pinned projects -->
+      <!-- Featured projects lead each category -->
       {% for p in sorted_projects %}
-        {% if p.category == category and p.pinned == true %}
+        {% if p.category == category and p.featured == true %}
+          {% include project-card.html project=p %}
+        {% endif %}
+      {% endfor %}
+
+      <!-- Then render pinned projects -->
+      {% for p in sorted_projects %}
+        {% if p.category == category and p.pinned == true and p.featured != true %}
           {% include project-card.html project=p %}
         {% endif %}
       {% endfor %}
 
       <!-- Then render remaining projects -->
       {% for p in sorted_projects %}
-        {% if p.category == category and p.pinned != true %}
+        {% if p.category == category and p.pinned != true and p.featured != true %}
           {% include project-card.html project=p %}
         {% endif %}
       {% endfor %}

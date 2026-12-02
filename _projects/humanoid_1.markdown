@@ -5,6 +5,7 @@ description: Proprioceptive humanoid locomotion with persistent terrain belief, 
 date: 2026-12-02
 img: /assets/img/projects/humanoid/pbf_stair_ascent.jpg
 duration: "2025.06 - 2026.12"
+featured: true
 tags: [Isaac Gym, Humanoid, Reinforcement Learning, Sim-to-Real]
 category: Legged robotics
 summary: "From disentangled world model learning to Persistent Belief Filtering for blind humanoid locomotion."
@@ -20,6 +21,16 @@ This project studies humanoid locomotion over complex terrain using propriocepti
 <div class="project-figure" style="max-width: 80%;">
     <img src="/assets/img/projects/humanoid/pbf_stair_ascent.jpg" alt="Unitree G1 climbing real-world stairs using Persistent Belief Filtering">
     <span class="caption">Unitree G1 climbing stairs with PBF using proprioception alone.</span>
+</div>
+
+### Summary Video
+
+<div class="project-figure">
+    <video id="pbf-summary-video" controls playsinline preload="none" width="1920" height="1080" poster="https://seokju-lee.github.io/pbf/assets/videos/featured/summary.jpg" aria-label="PBF summary video">
+        <source src="https://seokju-lee.github.io/pbf/assets/videos/featured/summary.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="https://seokju-lee.github.io/pbf/assets/videos/featured/summary.mp4">Watch the PBF summary video</a>.
+    </video>
+    <span class="caption">An overview of PBF, simulation results, and real-world humanoid locomotion.</span>
 </div>
 
 ### Persistent Belief Filtering
