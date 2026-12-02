@@ -38,6 +38,41 @@
       <h4>Journal Articles</h4>
     </div>
 
+  <!-- Entry: PBF (2026) -->
+  <div id="lee2026pbf" class="col three yellow-box">
+    <div style="clear: both;">
+      <div>
+        <img class="col bibone first" src="/assets/img/teasers/pbf.gif" alt="PBF: Unitree G1 climbing stairs with persistent terrain belief visualization">
+      </div>
+    </div>
+    <div class="col bibtwo last">
+      <div class="title">Persistent Belief Filtering for Proprioceptive Humanoid Locomotion over Structured Terrain</div>
+      <div class="author"><strong>Seokju Lee</strong>, Jeonghyeok Lim, Jeongtae Lee, Byungwook Lee, Dongil Park<sup>&dagger;</sup>, Kyung-Soo Kim<sup>&dagger;</sup></div>
+      <div class="periodical"><em>Under review</em></div>
+
+      <div class="links">
+        [<a class="abstract">Abs</a>]
+        [<a href="https://arxiv.org/abs/2612.02168" target="_blank" rel="noopener">arXiv</a>]
+        [<a href="https://seokju-lee.github.io/pbf/" target="_blank" rel="noopener">Website</a>]
+      </div>
+
+      <div class="abstract hidden">
+        <p>This letter proposes Persistent Belief Filtering (PBF) for humanoid locomotion over structured terrains,
+          such as regular staircases and continuous slopes, without relying on exteroceptive sensors. Existing
+          proprioceptive locomotion methods leverage observation histories to infer terrain information but do not
+          explicitly maintain spatially aligned terrain estimates across successive robot motions. Inspired by how
+          humans infer terrain structure through repeated physical interactions when walking without visual feedback,
+          PBF estimates current terrain information from a short proprioceptive history and recursively updates a
+          persistent terrain belief by integrating current estimates with previously accumulated information. It also
+          estimates confidence based on the temporal shape consistency of the persistent terrain belief. The resulting
+          terrain belief and confidence are directly provided to the locomotion policy to enable terrain-adaptive
+          locomotion. Simulation experiments demonstrate improved stair-climbing performance and terrain reconstruction
+          accuracy. Real-world experiments further demonstrate the effectiveness of PBF in stair and slope traversal.
+          Ablation studies assess the contributions of the key components of PBF to locomotion performance.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Entry: AttenNKF (2026) -->
   <div id="lee2026attention" class="col three yellow-box">
     <div style="clear: both;">
@@ -215,7 +250,7 @@
 
       <div class="links">
         [<a class="abstract">Abs</a>] 
-        [<a href="" target="_blank">Paper (Coming Soon)</a>]
+        [<a href="https://ieeexplore.ieee.org/abstract/document/11777336" target="_blank" rel="noopener">Paper</a>]
        </div>
 
        <div class="abstract hidden">
