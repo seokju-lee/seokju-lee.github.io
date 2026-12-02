@@ -3,7 +3,7 @@ layout: page
 title: Learning Blind Humanoid Locomotion
 description: Proprioceptive humanoid locomotion with persistent terrain belief, validated on real-world stairs and slopes.
 date: 2026-12-02
-img: /assets/img/projects/humanoid/pbf_stair_ascent.jpg
+img: /assets/img/projects/humanoid/pbf_stairs_card.jpg
 duration: "2025.06 - 2026.12"
 featured: true
 tags: [Isaac Gym, Humanoid, Reinforcement Learning, Sim-to-Real]
@@ -17,11 +17,6 @@ summary: "From disentangled world model learning to Persistent Belief Filtering 
 ### Project Overview
 
 This project studies humanoid locomotion over complex terrain using proprioceptive observations, without relying on cameras or LiDAR for locomotion control. Building on disentangled world model learning, the project now introduces **Persistent Belief Filtering (PBF)**: a method that accumulates terrain information over time and uses the resulting belief and confidence to guide locomotion.
-
-<div class="project-figure" style="max-width: 80%;">
-    <img src="/assets/img/projects/humanoid/pbf_stair_ascent.jpg" alt="Unitree G1 climbing real-world stairs using Persistent Belief Filtering">
-    <span class="caption">Unitree G1 climbing stairs with PBF using proprioception alone.</span>
-</div>
 
 ### Summary Video
 
