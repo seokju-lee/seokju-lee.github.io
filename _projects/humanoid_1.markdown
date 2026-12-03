@@ -8,7 +8,7 @@ duration: "2025.06 - 2026.12"
 featured: true
 tags: [Isaac Gym, Isaac Lab, Humanoid, Reinforcement Learning, Sim-to-Real]
 category: Legged robotics
-summary: "From disentangled world model learning to Persistent Belief Filtering for blind humanoid locomotion."
+summary: "From Disentangled State Reconstruction to Persistent Belief Filtering for blind humanoid locomotion."
 ---
 
 
@@ -16,7 +16,7 @@ summary: "From disentangled world model learning to Persistent Belief Filtering 
 
 ### Project Overview
 
-This project studies humanoid locomotion over complex terrain using proprioceptive observations, without relying on cameras or LiDAR for locomotion control. Building on disentangled world model learning, the project now introduces **Persistent Belief Filtering (PBF)**: a method that accumulates terrain information over time and uses the resulting belief and confidence to guide locomotion.
+This project studies humanoid locomotion over complex terrain using proprioceptive observations, without relying on cameras or LiDAR for locomotion control. Building on **Disentangled State Reconstruction (DSR)**, the project now introduces **Persistent Belief Filtering (PBF)**: a method that accumulates terrain information over time and uses the resulting belief and confidence to guide locomotion.
 
 ### Summary Video
 
@@ -54,25 +54,37 @@ The project website includes simulation comparisons, real-world recordings, terr
 
 [PBF Project Website](https://seokju-lee.github.io/pbf/) · [PBF Paper on arXiv](https://arxiv.org/abs/2612.02168)
 
-### Earlier Work: Disentangled World Model Learning
+### Earlier Work: Disentangled State Reconstruction
 
-The earlier phase of this project learns a **disentangled latent representation** that separates intrinsic states related to robot dynamics from extrinsic states describing terrain and contact conditions, using sensor observation histories.
+**Disentangled State Reconstruction (DSR)** learns separate representations of robot dynamics and terrain context from proprioceptive observation histories. Intrinsic robot states and terrain-related states have different temporal dependencies: recent observations provide motion cues, while a longer history provides accumulated contact information about the terrain.
 
-By disentangling these states, the robot can effectively distinguish between its own body dynamics and external environmental factors, leading to more robust locomotion.
+The ICCAS 2026 paper, *Learning Humanoid Locomotion via Disentangled State Reconstruction*, investigates this idea using separate intrinsic and extrinsic reconstruction pathways with different observation horizons.
 
 #### Model Architecture
 
-The proposed architecture utilizes a single encoder that maps observation histories to latent variables. These variables are processed as follows:
-
-<div class="project-figure" style="max-width: 80%;">
-    <img src="/assets/img/projects/humanoid/humanoid_architecture.png" alt="Model Architecture">
-    <span class="caption">Disentangled world model architecture from the earlier phase of the project.</span>
+<div class="project-figure">
+    <a href="/assets/img/projects/humanoid/dsr_framework.jpg">
+        <img src="/assets/img/projects/humanoid/dsr_framework.jpg" alt="DSR architecture with separate short-history intrinsic and long-history extrinsic encoders, normalized latent inputs to the actor, and training-only reconstruction decoders and privileged critic" width="4770" height="2679" loading="lazy">
+    </a>
+    <span class="caption">DSR encodes short- and long-term observation histories separately. Solid paths are used during training and deployment; dashed paths are used only during training.</span>
 </div>
 
-* **Latent Splitting:** The latent variables are split into intrinsic and extrinsic components.
-* **Policy Learning:** These components are fed into an actor-critic walking policy trained with PPO (Proximal Policy Optimization) and auxiliary reconstruction losses.
-* **Regularization:** The methodology designs regularization terms to enforce separation between intrinsic and extrinsic latents.
-* **Time-Biased Queries:** The model leverages time-biased queries to emphasize important moments in the history.
+* **Intrinsic reconstruction:** A short history of 3 observations produces a 32-dimensional latent representation, supervised by reconstructing noise-free proprioceptive channels and base linear velocity.
+* **Extrinsic reconstruction:** A longer history of 12 observations produces a 48-dimensional latent representation, supervised by reconstructing a local 17 × 11 terrain height scan.
+* **Locomotion policy:** The two latent vectors are independently normalized with LayerNorm and concatenated as the actor's input. At deployment, the actor uses these representations derived solely from proprioceptive history.
+* **Joint training:** PPO, separate reconstruction losses, and latent-magnitude regularization jointly train the encoders and policy. The reconstruction decoders and the critic's privileged state input are used only during training.
+
+#### Simulation Results
+
+DSR is trained in Isaac Gym with 4,096 parallel environments and evaluated against Vanilla RL, DreamWaQ, and Denoising World Model Learning (DWL) on stairs, slopes, discrete obstacles, and uneven terrain. Velocity tracking is evaluated on a shared, fixed distribution of terrain difficulties with the curriculum disabled.
+
+* **Intrinsic reconstruction:** Aggregate reconstruction MSE decreases from 0.0492 with DWL to 0.0170 with DSR, a 65.4% reduction.
+* **Terrain reconstruction:** Mean height-scan nMAE across the four terrain types decreases modestly from 0.0507 to 0.0484 compared with DWL.
+* **Velocity tracking:** DSR achieves the lowest linear and angular tracking MSE among the compared methods on stairs, discrete obstacles, and uneven terrain, with reductions of up to 34.5% and 51.3%, respectively, relative to the best baselines.
+
+The gains are terrain-dependent: slope tracking and base-velocity estimation do not improve over the best baselines. Since both the architecture and observation horizons change, these results evaluate the overall DSR configuration without isolating the contribution of temporal separation alone.
+
+[Related publication: Learning Humanoid Locomotion via Disentangled State Reconstruction](/#lee2026dsr)
 
 ### Acknowledgement
 
