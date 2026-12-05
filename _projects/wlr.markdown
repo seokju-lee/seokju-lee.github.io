@@ -2,7 +2,7 @@
 layout: page
 title: Learning Wheeled-Legged Robot Path Tracking
 description: MoE-based path tracking with learned cornering and braking, evaluated in Isaac Lab and Gazebo.
-date: 2026-12-06
+date: 2025-10-24
 img: /assets/img/projects/wlr/wlr_moe_card_20261206.jpg
 duration: "2025.10 - present"
 tags: [Isaac Lab, Gazebo, ROS 2, Wheeled-Legged Robot, Path Tracking, Reinforcement Learning]
