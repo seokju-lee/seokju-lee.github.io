@@ -390,6 +390,48 @@
   }
 }
 
+.wlr-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    background: #eef1f4;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  figcaption a {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 480px) {
+    gap: 0.4rem;
+
+    figcaption {
+      flex-direction: column;
+    }
+  }
+}
+
 .services-section {
   margin: 3rem 0 1rem;
 
