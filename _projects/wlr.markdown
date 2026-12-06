@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Learning Fast Path Tracking for Wheeled-Legged Robots
-description: Fast path tracking in collaboration with ETH Zurich RSL, using a MoE controller evaluated in Isaac Lab and Gazebo.
+description: Fast path tracking using MoE controller
 date: 2025-10-24
 img: /assets/img/projects/wlr/wlr_moe_card_20261206.jpg
 duration: "2025.10 - present"
 tags: [Isaac Lab, Gazebo, ROS 2, Wheeled-Legged Robot, Fast Path Tracking, Reinforcement Learning]
 category: Legged robotics
-summary: "Fast wheeled-legged path tracking with ETH Zurich RSL: a mixture-of-experts controller for sharp turns and learned finish-line braking."
+summary: "Fast path tracking using MoE controller"
 ---
 
 ### Project Overview
@@ -29,7 +29,7 @@ The following recordings show the same exported policy following the **RSL, MSC,
         <source src="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4" type="video/mp4">
         <a href="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4">Watch the Isaac Lab demonstration</a>.
     </video>
-    <span class="caption">Native Isaac Lab simulation: acceleration, cornering, and learned braking along the RSL reference path.</span>
+    <span class="caption">RSL path completion in Isaac Lab: <strong>24.98 s</strong>. The 32.96 s video includes braking and settling after the finish.</span>
 </div>
 
 <div class="wlr-track-grid" role="group" aria-label="Isaac Lab: MSC, IROS, and WLR tracks">
@@ -63,7 +63,7 @@ The following recordings show the same exported policy following the **RSL, MSC,
         <source src="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4" type="video/mp4">
         <a href="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4">Watch the Gazebo demonstration</a>.
     </video>
-    <span class="caption">Native Gazebo simulation: the same TorchScript policy executes through the ROS 2 controller, including a controlled stop after the finish.</span>
+    <span class="caption">RSL path completion in Gazebo / ROS 2: <strong>25.26 s</strong>. The 31.24 s video includes braking and settling after the finish.</span>
 </div>
 
 <div class="wlr-track-grid" role="group" aria-label="Gazebo / ROS 2: MSC, IROS, and WLR tracks">
