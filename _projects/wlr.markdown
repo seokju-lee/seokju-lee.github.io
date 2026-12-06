@@ -20,16 +20,16 @@ The policy runs at **50 Hz**, using proprioceptive feedback and a **14-point pre
 
 ### Simulation Videos
 
-The following recordings show the same exported policy following the **RSL, MSC, IROS, and WLR tracks** in two simulators. All videos run at normal simulation speed and include the finish-line braking phase. The overlays show recorded speed, track progress, and the reference path. Each simulator's RSL demonstration is followed by a row of three additional tracks.
+The following recordings show the same exported policy following the **RSL, MSC, IROS, and WLR tracks** in two simulators. All videos run at normal simulation speed. The overlays show recorded speed, track progress, and the reference path. Each simulator's RSL demonstration is followed by a row of three additional tracks.
 
 #### Isaac Lab
 
 <div class="project-figure">
     <video id="wlr-isaaclab-video" controls playsinline preload="none" width="1280" height="720" poster="/assets/img/projects/wlr/isaaclab_path_tracking_20261206.jpg" aria-label="Wheeled-legged MoE path tracking in Isaac Lab">
-        <source src="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4" type="video/mp4">
-        <a href="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4">Watch the Isaac Lab demonstration</a>.
+        <source src="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4?v=finish" type="video/mp4">
+        <a href="/assets/videos/projects/wlr/isaaclab_path_tracking_20261206.mp4?v=finish">Watch the Isaac Lab demonstration</a>.
     </video>
-    <span class="caption">RSL path completion in Isaac Lab: <strong>24.98 s</strong>. The 32.96 s video includes braking and settling after the finish.</span>
+    <span class="caption">Native Isaac Lab simulation: MoE path tracking along the RSL reference path.</span>
 </div>
 
 <div class="wlr-track-grid" role="group" aria-label="Isaac Lab: MSC, IROS, and WLR tracks">
@@ -60,10 +60,10 @@ The following recordings show the same exported policy following the **RSL, MSC,
 
 <div class="project-figure">
     <video id="wlr-gazebo-video" controls playsinline preload="none" width="1280" height="720" poster="/assets/img/projects/wlr/gazebo_path_tracking_20261206.jpg" aria-label="Wheeled-legged MoE policy deployed through ROS 2 in Gazebo">
-        <source src="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4" type="video/mp4">
-        <a href="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4">Watch the Gazebo demonstration</a>.
+        <source src="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4?v=finish" type="video/mp4">
+        <a href="/assets/videos/projects/wlr/gazebo_path_tracking_20261206.mp4?v=finish">Watch the Gazebo demonstration</a>.
     </video>
-    <span class="caption">RSL path completion in Gazebo / ROS 2: <strong>25.26 s</strong>. The 31.24 s video includes braking and settling after the finish.</span>
+    <span class="caption">Native Gazebo simulation: the same TorchScript policy executes through the ROS 2 controller.</span>
 </div>
 
 <div class="wlr-track-grid" role="group" aria-label="Gazebo / ROS 2: MSC, IROS, and WLR tracks">
