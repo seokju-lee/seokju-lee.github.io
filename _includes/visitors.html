@@ -1,0 +1,56 @@
+{% if site.flagcounter_code %}
+{% assign v = site.data.visitors %}
+<section class="visitors" aria-label="Visitor statistics">
+{% if v %}
+  <div class="visitors-top">
+    <div class="visitors-globe" id="visitors-globe" data-dots="{{ '/assets/data/globe-dots.json' | prepend: site.baseurl }}">
+      <canvas tabindex="0" role="img" aria-label="Globe showing visitors from {{ v.countries | size }} countries. Drag or use the arrow keys to rotate."></canvas>
+      <div class="visitors-tip" hidden></div>
+      <span class="visitors-hint">Drag to rotate</span>
+    </div>
+    <div class="visitors-stats">
+      <dl class="visitors-kpis">
+        <div><dt>Total visitors</dt><dd>{{ v.total }}</dd></div>
+        <div><dt>Countries</dt><dd>{{ v.countries | size }}</dd></div>
+        {% if v.days.size > 0 %}
+        <div><dt>Last 7 days</dt><dd>{{ v.last7 }}</dd></div>
+        <div><dt>Last 30 days</dt><dd>{{ v.last30 }}</dd></div>
+        {% endif %}
+      </dl>
+      <h4>Top countries</h4>
+      <ol class="visitors-list">
+        {% for c in v.countries limit: 5 %}{% include visitors-country.html c=c %}{% endfor %}
+      </ol>
+    </div>
+  </div>
+  {% if v.days.size > 1 %}
+  <div class="visitors-history">
+    <h4>Daily visitors <span>last {{ v.days | size }} days, peak {{ v.peak }}</span></h4>
+    <div class="visitors-bars">
+      {% for d in v.days %}{% if v.peak > 0 %}{% assign h = d.visitors | times: 100.0 | divided_by: v.peak %}{% else %}{% assign h = 0 %}{% endif %}<div class="visitors-day" data-tip="{{ d.date | date: '%b %-d' }}: {{ d.visitors }} visitor{% if d.visitors != 1 %}s{% endif %}"><i style="height:{{ h }}%"></i></div>{% endfor %}
+    </div>
+    <div class="visitors-axis"><span>{{ v.days.first.date | date: '%b %-d' }}</span><span>{{ v.days.last.date | date: '%b %-d' }}</span></div>
+  </div>
+  {% endif %}
+  {% if v.countries.size > 5 %}
+  <details class="visitors-all">
+    <summary>All {{ v.countries | size }} countries</summary>
+    <ol class="visitors-list">
+      {% for c in v.countries %}{% include visitors-country.html c=c %}{% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+{% else %}
+  <p class="visitors-empty">Visitor statistics will appear here after the next update.</p>
+{% endif %}
+  <div class="visitors-foot">
+    {% include flagcounter-badge.html %}
+    {% if v %}<span>Updated {{ v.updated | date: '%b %-d, %Y' }}</span>{% endif %}
+    <a href="https://{{ site.flagcounter_server | default: 's01' }}.flagcounter.com/countries/{{ site.flagcounter_code }}/" target="_blank" rel="noopener">Detailed statistics &rarr;</a>
+  </div>
+</section>
+{% if v %}
+<script type="application/json" id="visitors-data">{{ v.countries | jsonify }}</script>
+<script src="{{ '/assets/js/visitors.js' | prepend: site.baseurl }}" defer></script>
+{% endif %}
+{% endif %}

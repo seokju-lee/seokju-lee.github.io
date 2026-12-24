@@ -7,6 +7,7 @@
       {% if site.last_updated %}
           Last updated: {{ site.last_updated }}.
       {% endif %}
+      {% if site.flagcounter_code and page.url != "/" %}{% include flagcounter-badge.html %}{% endif %}
     </center>
   </div>
 
